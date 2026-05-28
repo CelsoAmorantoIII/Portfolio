@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Portfolio</title>
+
+<link rel="icon" type="image/png" sizes="32x32" href="logo32.png">
+    
+    <link rel="icon" type="image/png" sizes="16x16" href="logo16.png">
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+<!-- ================= PORTFOLIO INTRO PRELOADER ================= -->
+<div id="portfolio-preloader" class="preloader-overlay kinetic-theme">
+    <div class="preloader-wrapper">
+        
+        <div class="logo-vector-frame">
+            <div class="blueprint-grid-marks"></div>
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" class="celso-svg-matrix">
+                <!-- LAYER 1: Left Arc (Snaps from left) -->
+                <path class="kinetic-piece snap-c" d="M 250,30 A 220,220 0 0,0 250,470" />
+                
+                <!-- LAYER 2: Spine Axis (Drops from top) -->
+                <path class="kinetic-piece snap-l" d="M 250,30 L 250,470 L 475,470" />
+                
+                <!-- LAYER 3: Crossbars (Slide outward) -->
+                <g class="kinetic-e-group">
+                    <path class="kinetic-piece snap-e-top" d="M 250,140 L 440,140" />
+                    <path class="kinetic-piece snap-e-mid" d="M 250,250 L 370,250" />
+                    <path class="kinetic-piece snap-e-bot" d="M 250,360 L 440,360" />
+                </g>
+                
+                <!-- LAYER 4: THE S LAYER (Keep size at 500x500, adjust x and y to nudge) -->
+                <image class="kinetic-piece snap-s" 
+                       href="https://i.imgur.com/1s766mL.png" 
+                       x="-850" 
+                       y="-60" 
+                       width="2000" 
+                       height="600" />
+                 
+                <!-- LAYER 5: Right Arc Closing Ring (Snaps from right) -->
+                <path class="kinetic-piece snap-o" d="M 250,30 A 220,220 0 0,1 250,470" />
+            </svg>
+        </div>
+
+       
+    </div>
+</div>
+
+
+
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+    <nav class="navbar">
+
+        <!-- LOGO -->
+<button class="logo" onclick="window.location.reload();">
+    <img src="https://i.imgur.com/S5Saliu.png" alt="Logo">
+</button>
+
+        <!-- NAV LINKS (with mobile toggle support) -->
+    <ul class="nav-links">
+    <li><a href="#profile">PROFILE</a></li>
+    <li><a href="#arsenal">ARSENAL</a></li>
+    <li><a href="#projects">PROJECTS</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+    </ul>
+
+        <!-- Recruitment -->
+
+        <!-- Trigger Button -->
+<button id="openFormBtn" class="trigger-btn">RECRUIT</button>
+
+<!-- Modal Overlay -->
+<div id="recruitmentModal" class="modal-overlay">
+    
+    <!-- Modal Panel -->
+    <div class="modal-panel">
+        <button id="closeFormBtn" class="close-btn">&times;</button>
+        
+        <h2 class="modal-title">INITIATE RECRUITMENT</h2>
+        
+        <!-- Formspree Action URL -->
+        <form action="https://formspree.io/f/xqejwzkp" method="POST" class="recruit-form">
+            
+        <input type="hidden" name="_subject" value="Job Opportunity from {{ company_name }}">
+
+            <div class="form-row">
+                <input type="text" name="company_name" placeholder="Company Name" required>
+                <input type="text" name="contact_person" placeholder="Contact Person" required>
+            </div>
+
+            <div class="form-row">
+                <!-- 'email' is required by Formspree for the reply-to function -->
+                <input type="email" name="email" placeholder="Recruiter Email" required>
+                
+                <select name="opportunity_type" required>
+                    <option value="" disabled selected>Opportunity Type</option>
+                    <option value="Full-Time">Full-Time</option>
+                    <option value="Freelance/Contract">Freelance / Contract</option>
+                    <option value="Internship">Interview</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <input type="text" name="role_position" placeholder="Role/Position (e.g., UI/UX Designer)" required style="width: 100%;">
+            </div>
+
+            <div class="form-row">
+                <textarea name="message" rows="5" placeholder="Message or Project Details..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">DEPLOY MESSAGE</button>
+        </form>
+    </div>
+</div>
+
+
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="profile">
+
+    <!-- LEFT -->
+    <div class="hero-left">
+        <div class="image-frame">
+
+
+            <div class="image-inner">
+                <img src="https://i.imgur.com/udEc6hz.png" alt="Profile">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="hero-right">
+
+        <div class="section-tag">// PROFILE</div>
+
+        <h1 class="hero-title">
+            <span class="white">CELSO M.</span>
+            <span class="gradient">AMORANTO</span>
+        </h1>
+
+        <div class="tech-tags">
+            BS INFORMATION TECHNOLOGY // DEVELOPER // ANIMATOR
+        </div>
+
+        <div class="objective-box">
+            <div class="objective-title">PRIMARY_OBJECTIVE</div>
+            <p class="objective-text">
+                Resourceful IT professional who excels at designing system logic and mapping out application flow. Rather than just writing code, I focus on the "why" and "how" of a system. I utilize AI-augmented development to rapidly build and execute across diverse platforms from web dashboards and integrated hardware networks to 2D animations ensuring every project is delivered with a clear, user-centric design.
+            </p>
+        </div>
+
+        <div class="stats-row">
+
+            <div class="stat">
+                <div class="stat-number">05</div>
+                <div class="stat-label">PROJECTS</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-number">06</div>
+                <div class="stat-label">SKILLS</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ARSENAL / SKILLS ================= -->
+<section class="skills-section" id="arsenal">
+
+    <!-- HEADER -->
+    <div class="skills-header">
+
+        <div>
+
+            <h1>SKILLSET</h1>
+        </div>
+
+        <div class="filters">
+            <button class="filter active" data-filter="all">ALL</button>
+            <button class="filter" data-filter="app">APP</button>
+            <button class="filter" data-filter="web">WEB</button>
+            <button class="filter" data-filter="creative">CREATIVE</button>
+        </div>
+
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+
+        <!-- UNITY -->
+        <div class="card" data-category="app">
+            <div class="corner"></div>
+            <h2>UNITY</h2>
+
+            <div class="substats">
+                <div class="pills">
+                    <div class="pill">C# Scripting</div>
+                    <div class="pill">System Logic</div>
+                    <div class="pill">2D</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ANIMATION -->
+        <div class="card" data-category="creative">
+            <div class="corner"></div>
+            <h2>ANIMATION</h2>
+
+            <div class="substats">
+                <div class="pills">
+                    <div class="pill">Choreography</div>
+                    <div class="pill">Stick Nodes</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- APP DEV -->
+        <div class="card" data-category="app">
+            <div class="corner"></div>
+            <h2>APP DEV</h2>
+
+            <div class="substats">
+                <div class="pills">
+                    <div class="pill">Inventory System</div>
+                    <div class="pill">QR System</div>
+                    <div class="pill">IoT Integration</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WEB DEV -->
+        <div class="card" data-category="web">
+            <div class="corner"></div>
+            <h2>WEB DEV</h2>
+
+            <div class="substats">
+                <div class="pills">
+                    <div class="pill">Portfolios</div>
+                    <div class="pill">Marketing Web</div>
+                    <div class="pill">Responsive Design</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- IOT -->
+        <div class="card" data-category="app">
+            <div class="corner"></div>
+            <h2>IOT</h2>
+
+            <div class="substats">
+                <div class="pills">
+                    <div class="pill">ESP32</div>
+                    <div class="pill">Arduino IDE</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DATABASE -->
+        <div class="card" data-category="app">
+            <div class="corner"></div>
+            <h2>DATABASE</h2>
+
+            <div class="substats">
+                <div class="pills">
+                    <div class="pill">Firebase</div>
+                    <div class="pill">Realtime Sync</div>
+                    <div class="pill">Data Architecture</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- ================= CAMPAIGN LOG / PROJECTS ================= -->
+<section class="campaign-section" id="projects">
+
+    <!-- SECTION HEADER -->
+    <div class="campaign-header">
+        <h1>PROJECTS</h1>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline">
+
+        <!-- PROJECT 1 -->
+        <div class="timeline-item">
+
+            <!-- LEFT -->
+            <div class="timeline-left">
+
+                <div class="timeline-node"></div>
+
+                <div class="timeline-date">
+                    2018-2019
+                </div>
+
+                <div class="timeline-status">
+                    COMPLETED
+                </div>
+
+            </div>
+
+            <!-- MIDDLE -->
+            <div class="timeline-middle">
+
+                <h2>2D ANIMATION</h2>
+
+                <div class="timeline-role">
+                    Animator / Personal Project
+                </div>
+
+                <p>
+                    Developed fighting animations for online content creation,
+                    applying animation principles to create dynamic and engaging
+                    visual sequences using stickfigure mechanics.
+                </p>
+<!-- NEW: Action Button -->
+                <button class="expand-btn">[ EXPAND PROJECT EXAMPLE ]</button>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="timeline-right">
+
+                <div class="metric-title">
+                    IMPACT_METRICS
+                </div>
+
+                <ul>
+                    <li>Content Creation</li>
+                    <li>Fighting Animations</li>
+                    <li>Visual Sequences</li>
+                </ul>
+
+            </div>
+<!-- NEW: Hidden Data Stream Panel -->
+            <div class="data-stream-panel">
+                <div class="data-stream-grid">
+                    <!-- Left: Media Frame -->
+                    <div class="data-stream-media">
+                        <div class="image-inner">
+                            <!-- Put your GIF link here -->
+                            <img src="https://i.imgur.com/Kzh467R.gif" alt="Animation Feed">
+                        </div>
+                    </div>
+                    <!-- Right: Tech Logs -->
+                    <div class="data-stream-info">
+                        <div class="terminal-log">// PLATFORM: STICK NODES</div>
+                        <div class="terminal-log">// AESTHETIC: STICKMAN</div>
+                        <div class="terminal-log">// GENRE: ACTION</div>
+                        <div class="terminal-log">// FPS: 24</div>
+                        <br>
+                        <p style="color: #b5b5b5; line-height: 1.6;">
+                            Choreographed high-framerate combat sequences focusing on kinetic impact and fluid weight transfer. By utilizing 360-degree character rigging, the choreography executes complex, multi-angle strikes and high-speed counter maneuvers. The visual timing is specifically tuned to mimic the rough, heavy-hitting action of traditional manga panels without breaking silhouette constraints.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div class="timeline-item">
+
+            <div class="timeline-left">
+
+                <div class="timeline-node"></div>
+
+                <div class="timeline-date">
+                    2023-2024
+                </div>
+
+                <div class="timeline-status">
+                    COMPLETED
+                </div>
+
+            </div>
+
+            <div class="timeline-middle">
+
+                <h2>INVENTORY SYSTEM</h2>
+
+                <div class="timeline-role">
+                    Full-Stack Developer / Academic Project
+                </div>
+
+                <p>
+                    Developed an offline inventory management system using Unity for a small business project, featuring item tracking, automatic stock deduction after purchases, and daily sales logging.
+                </p>
+<!-- NEW: Action Button -->
+                <button class="expand-btn">[ EXPAND PROJECT EXAMPLE ]</button>
+            </div>
+
+            <div class="timeline-right">
+
+                <div class="metric-title">
+                    IMPACT_METRICS
+                </div>
+
+                <ul>
+                    <li>Offline System</li>
+                    <li>Item Tracking</li>
+                    <li>Data Management</li>
+                    <li>Unity Mobile App</li>
+                </ul>
+
+            </div>
+<!-- Hidden Data Stream Panel -->
+    <div class="data-stream-panel">
+        <div class="data-stream-grid">
+            
+            <!-- Left: Carousel Media Frame -->
+            <div class="data-stream-media">
+                <div class="image-inner carousel-container">
+                    
+                    <!-- Image Track -->
+                    <div class="carousel-track">
+                        <img src="https://i.imgur.com/xjjUNhC.png" alt="System Feed 1" class="carousel-slide">
+                        <!-- Add your other 3 image links below -->
+                        <img src="https://i.imgur.com/4DzButX.png" alt="System Feed 2" class="carousel-slide">
+                        <img src="https://i.imgur.com/t23j50c.jpeg" alt="System Feed 3" class="carousel-slide">
+                        <img src="https://i.imgur.com/PfcVwaf.jpeg" alt="System Feed 4" class="carousel-slide">
+       
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <button class="carousel-btn prev-btn">&lt;</button>
+                    <button class="carousel-btn next-btn">&gt;</button>
+                    
+                </div>
+            </div>
+
+            <!-- Right: Tech Logs -->
+            <div class="data-stream-info">
+                <div class="terminal-log">// PLATFORM: UNITY 3D</div>
+                <div class="terminal-log">// ARCHITECTURE: OFFLINE DATABASE</div>
+                <div class="terminal-log">// MODULE: INVENTORY SYSTEM</div>
+                <div class="terminal-log">// STATUS: DEPLOYED</div>
+                <br>
+                <p style="color: #b5b5b5; line-height: 1.6;">
+                    Engineered an offline inventory management system for a small business owner in her late 50s, using a more game-like UI to make daily operations easier to understand and navigate. Designed the system to work fully offline like a digital notebook, removing reliance on traditional handwritten sales logging and internet access. The project highlights my ability to adapt design choices to client needs while also reflecting the less formal style of my earlier development work.
+
+                </p>
+            </div>
+        </div>
+    </div>
+        </div>
+
+        <!-- PROJECT 3 -->
+        <div class="timeline-item">
+
+            <div class="timeline-left">
+
+                <div class="timeline-node"></div>
+
+                <div class="timeline-date">
+                    2024-2025
+                </div>
+
+                <div class="timeline-status">
+                    COMPLETED
+                </div>
+
+            </div>
+
+            <div class="timeline-middle">
+
+                <h2>ATTENDANCE CHECKER</h2>
+
+                <div class="timeline-role">
+                    Full-Stack Developer / Academic Project
+                </div>
+
+                <p>
+                    Created a Unity-based QR code attendance system for an academic project, providing separate functionalities for students and professors, including calendar-based schedule posting visible to registered students.
+
+                </p>
+<!-- NEW: Action Button -->
+                <button class="expand-btn">[ EXPAND PROJECT EXAMPLE ]</button>
+            </div>
+
+            <div class="timeline-right">
+
+                <div class="metric-title">
+                    IMPACT_METRICS
+                </div>
+
+                <ul>
+                    <li>QR Code System</li>
+                    <li>Multi-Role Auth</li>
+                    <li>Schedule Management</li>
+                    <li>Attendance Tracker</li>
+                    <li>Unity Mobile App</li>
+                </ul>
+
+            </div>
+<!-- Hidden Data Stream Panel -->
+    <div class="data-stream-panel">
+        <div class="data-stream-grid">
+            
+            <!-- Left: Carousel Media Frame -->
+            <div class="data-stream-media">
+                <div class="image-inner carousel-container">
+                    
+                    <!-- Image Track -->
+                    <div class="carousel-track">
+                        <img src="https://i.imgur.com/aP75zCT.jpeg" alt="System Feed 1" class="carousel-slide">
+                        <!-- Add your other 3 image links below -->
+                        <img src="https://i.imgur.com/l9D2s66.jpeg" alt="System Feed 2" class="carousel-slide">
+      
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <button class="carousel-btn prev-btn">&lt;</button>
+                    <button class="carousel-btn next-btn">&gt;</button>
+                    
+                </div>
+            </div>
+
+            <!-- Right: Tech Logs -->
+<div class="data-stream-info">
+    <div class="terminal-log">// PLATFORM: UNITY </div>
+    <div class="terminal-log">// ARCHITECTURE: QR AUTHENTICATION</div>
+    <div class="terminal-log">// MODULE: ACADEMIC ATTENDANCE TRACKER</div>
+    <div class="terminal-log">// STATUS: LEGACY / ARCHIVED</div>
+    <br>
+    <p style="color: #b5b5b5; line-height: 1.6;">
+        Developed as an academic attendance solution for the Systems Plus Computer College, this interface incorporates the institution's panther mascot as a primary design element. Given the formal requirements of a school environment, the UI shifted away from my earlier, more casual development tendencies toward a structured, professional dashboard like the one displayed. While many of the primary source files and original functional iterations have been lost over time, these surviving interface captures stand as a testament to my evolving ability to balance institution-specific branding with the necessary gravity required for academic administrative software.
+    </p>
+</div>
+        </div>
+    </div>
+        </div>
+
+        <!-- PROJECT 4 -->
+        <div class="timeline-item">
+
+            <div class="timeline-left">
+
+                <div class="timeline-node"></div>
+
+                <div class="timeline-date">
+                    2025-2026
+                </div>
+
+                <div class="timeline-status">
+                    COMPLETED
+                </div>
+
+            </div>
+
+            <div class="timeline-middle">
+
+                <h2>MONITORING SYSTEM</h2>
+
+                <div class="timeline-role">
+                    Full-Stack Developer / Capstone Project
+                </div>
+
+                <p>
+                    Developed an IoT-based capstone monitoring system using ESP32, Firebase, and Unity, designed to track real-time temperature, humidity, and air quality with automated cooling/heating activation based on threshold levels.
+
+                </p>
+<!-- NEW: Action Button -->
+                <button class="expand-btn">[ EXPAND PROJECT EXAMPLE ]</button>
+            </div>
+
+            <div class="timeline-right">
+
+                <div class="metric-title">
+                    IMPACT_METRICS
+                </div>
+
+                <ul>
+                    <li>Hardware Integration</li>
+                    <li>Real-time Dashboard</li>
+                    <li>Sensor Logic</li>
+                    <li>Automation System</li>
+                    <li>Unity Mobile App</li>  
+                </ul>
+
+            </div>
+<!-- Hidden Data Stream Panel -->
+    <div class="data-stream-panel">
+        <div class="data-stream-grid">
+            
+            <!-- Left: Carousel Media Frame -->
+            <div class="data-stream-media">
+                <div class="image-inner carousel-container">
+                    
+                    <!-- Image Track -->
+                    <div class="carousel-track">
+                        <img src="https://i.imgur.com/29jbSFI.jpeg" alt="System Feed 1" class="carousel-slide">
+                        <!-- Add your other 3 image links below -->
+                        <img src="https://i.imgur.com/A6l3gBc.jpeg" alt="System Feed 2" class="carousel-slide">
+                        <img src="https://imgur.com/HGRPi1A.jpeg" alt="System Feed 3" class="carousel-slide">
+                        <img src="https://imgur.com/OXxEokC.jpeg" alt="System Feed 4" class="carousel-slide">
+                        <img src="https://imgur.com/vmS8MyS.jpeg" alt="System Feed 4" class="carousel-slide">
+       
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <button class="carousel-btn prev-btn">&lt;</button>
+                    <button class="carousel-btn next-btn">&gt;</button>
+                    
+                </div>
+            </div>
+
+          <!-- Right: Tech Logs -->
+<div class="data-stream-info">
+    <div class="terminal-log">// PLATFORM: UNITY / ARDUINO</div>
+    <div class="terminal-log">// ARCHITECTURE: IOT SENSOR NETWORK</div>
+    <div class="terminal-log">// MODULE: MEALWORM MONITORING SYSTEM</div>
+    <div class="terminal-log">// STATUS: PROTOTYPE / DEPLOYED</div>
+    <br>
+    <p style="color: #b5b5b5; line-height: 1.6;">
+        This project represents a significant technical milestone, as it forced me to bridge the gap between software development and hardware engineering—a domain I was previously unfamiliar with. By integrating Arduino-based sensors for temperature, humidity, and air quality, I established an automated environmental control system.The system utilizes predefined thresholds to trigger heating and cooling mechanisms automatically. 
+        <br><br>
+        The companion application provides a comprehensive dashboard for real-time data visualization. Users can toggle between automated environmental management or manual override, granting full control over the mealworm habitat's atmospheric conditions. This project highlights my capability to design end-to-end IoT solutions that combine embedded hardware logic with intuitive mobile interface design.
+    </p>
+</div>
+        </div>
+    </div>
+        </div>
+
+        <!-- PROJECT 5 -->
+        <div class="timeline-item">
+
+            <div class="timeline-left">
+
+                <div class="timeline-node"></div>
+
+                <div class="timeline-date">
+                    2025-2026
+                </div>
+
+                <div class="timeline-status">
+                    COMPLETED
+                </div>
+
+            </div>
+
+            <div class="timeline-middle">
+
+                <h2>MARKETING WEBSITE</h2>
+
+                <div class="timeline-role">
+                    Web Frontend Developer / Intern Project
+                </div>
+
+                <p>
+                    Built a professional web presence and UI for a construction company, highlighting COSH/BOSH safety training and SEC/DTI business registration services to streamline client inquiries and lead generation.
+
+                </p>
+<!-- NEW: Action Button -->
+                <button class="expand-btn">[ EXPAND PROJECT EXAMPLE ]</button>
+            </div>
+
+            <div class="timeline-right">
+
+                <div class="metric-title">
+                    IMPACT_METRICS
+                </div>
+
+                <ul>
+                    <li>UI/UX Design</li>
+                    <li>Empathy for Target Audience</li>
+                    <li>Action-Oriented UX Mindset</li>
+                </ul>
+
+            </div>
+<!-- Hidden Data Stream Panel -->
+    <div class="data-stream-panel">
+        <div class="data-stream-grid">
+            
+            <!-- Left: Carousel Media Frame -->
+            <div class="data-stream-media">
+                <div class="image-inner carousel-container">
+                    
+                    <!-- Image Track -->
+                    <div class="carousel-track">
+                        <img src="https://imgur.com/n7NHK8x.jpeg" alt="System Feed 1" class="carousel-slide">
+                        <!-- Add your other 3 image links below -->
+                        <img src="https://imgur.com/6aDVvCr.jpeg" alt="System Feed 2" class="carousel-slide">
+                        <img src="https://imgur.com/qPs5JXo.jpeg" alt="System Feed 3" class="carousel-slide">
+                        <img src="https://imgur.com/fKzPSAO.jpeg" alt="System Feed 4" class="carousel-slide">
+                        <img src="https://imgur.com/VUQ8CAG.jpeg" alt="System Feed 4" class="carousel-slide">
+                        <img src="https://imgur.com/jVIi6xA.jpeg" alt="System Feed 4" class="carousel-slide">
+                        <img src="https://imgur.com/Dmxtmsw.jpeg" alt="System Feed 4" class="carousel-slide">
+                        <img src="https://imgur.com/VPtBD9z.jpeg" alt="System Feed 4" class="carousel-slide">
+                        <img src="https://imgur.com/xNudDtE.jpeg" alt="System Feed 4" class="carousel-slide">
+                       
+       
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <button class="carousel-btn prev-btn">&lt;</button>
+                    <button class="carousel-btn next-btn">&gt;</button>
+                    
+                </div>
+            </div>
+
+           <!-- Right: Tech Logs -->
+<div class="data-stream-info">
+    <div class="terminal-log">// PLATFORM: WEB / RESPONSIVE DESIGN</div>
+    <div class="terminal-log">// ARCHITECTURE: CORPORATE LANDING PAGE</div>
+    <div class="terminal-log">// MODULE: ACQUISITION & CONVERSION FLOW</div>
+    <div class="terminal-log">// STATUS: DEPLOYED</div>
+    <br>
+    <p style="color: #b5b5b5; line-height: 1.6;">
+        This project marked my first professional web development experience, created for a safety and business compliance consultancy. Despite my limited experience at the time, I focused heavily on user psychology and lead conversion, structuring the UI to build attention, trust, and credibility through strategic content flow and authority-driven design.
+    </p>
+</div>
+        </div>
+    </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- ================= TACTICAL BRIEFING ================= -->
+<section class="contact-section" id="contact">
+
+    <!-- HEADER -->
+    <div class="contact-header">
+
+        <h1>CONTACTS</h1>
+    </div>
+
+    <!-- CONTACT GRID -->
+    <div class="contact-grid">
+
+        <!-- PHONE -->
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                📞
+            </div>
+
+            <div class="contact-label">CONTACT_NUMBER</div>
+
+            <div class="contact-value">
+                09621886779
+            </div>
+
+        </div>
+
+        <!-- EMAIL -->
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                📧
+            </div>
+
+            <div class="contact-label">EMAIL_ADDRESS</div>
+
+            <div class="contact-value">
+                thirdyamoranto93@gmail.com
+            </div>
+
+        </div>
+
+        <!-- LOCATION -->
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                📌
+            </div>
+
+            <div class="contact-label">COORDINATES</div>
+
+            <div class="contact-value">
+                Blk 11D Lot 16 Phase 3 C,
+                Kaunalaran Village,
+                Caloocan City
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-line"></div>
+
+    <div class="footer-bar">
+
+        <div class="footer-left">
+            © 2026 CELSO M. AMORANTO III
+        </div>
+
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

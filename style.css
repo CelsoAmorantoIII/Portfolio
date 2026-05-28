@@ -1,0 +1,1540 @@
+/* ================= SMOOTH PANNING ================= */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    scroll-behavior: smooth;
+}
+
+/* ================= RESET ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ================= BODY ================= */
+body{
+    font-family:'Space Grotesk', sans-serif;
+    background:#050505;
+    color:white;
+    min-height:200vh;
+}
+
+
+/* ================= KINETIC ASSEMBLY STYLES ================= */
+.preloader-overlay.kinetic-theme {
+    position: fixed;
+    inset: 0;
+    background-color: #05070c;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.logo-vector-frame {
+    width: 280px;
+    height: 280px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Base style for all perfectly unified stroke elements */
+.kinetic-piece {
+    fill: none;
+    stroke: #00ffff;
+    stroke-width: 14px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform-origin: 250px 250px;
+    opacity: 0;
+    transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.1), 
+                opacity 0.5s ease;
+}
+
+/* Specific deconstructed states for each line segment */
+.snap-c { transform: translateX(-60px) scale(0.9); }
+.snap-l { transform: translateY(-80px); }
+.snap-e-top { transform: translateX(40px); }
+.snap-e-mid { transform: translateX(60px); }
+.snap-e-bot { transform: translateX(40px); }
+.snap-o { transform: translateX(60px) scale(0.9); }
+
+/* The S pops cleanly forward from the background depth layer */
+.snap-s { 
+    stroke-width: 10px; /* Slightly lighter weight for elegant legibility */
+    transform: scale(0.5); 
+    
+    /* Perfected Neon Filter */
+    filter:
+        brightness(10)
+        contrast(1.3)
+        saturate(10)
+        hue-rotate(10deg);
+}
+
+/* --- Active Target States applied by the timing engine --- */
+.kinetic-theme .execute-snap {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* Blueprint Grid Crosshair Accents */
+.blueprint-grid-marks::before,
+.blueprint-grid-marks::after {
+    content: '';
+    position: absolute;
+    background-color: rgba(0, 255, 255, 0.15);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.blueprint-grid-marks::before { top: 50%; left: -10%; width: 120%; height: 1px; transform: scaleX(0); }
+.blueprint-grid-marks::after { left: 50%; top: -10%; width: 1px; height: 120%; transform: scaleY(0); }
+
+.kinetic-theme.grid-active .blueprint-grid-marks::before { transform: scaleX(1); }
+.kinetic-theme.grid-active .blueprint-grid-marks::after { transform: scaleY(1); }
+
+/* Typography Presentation */
+.brand-reveal-subtext {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 14px;
+    padding-left: 14px;
+    color: #ffffff;
+    display: flex;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.letter-token {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+}
+
+.letter-token.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* --- Portal Closing Transition Engine --- */
+.preloader-overlay.fade-out-complete {
+    pointer-events: none;
+    transform-origin: center center;
+    
+    /* FIXED: Removed visibility: hidden from here so the animation can actually render! */
+    animation: portalScreenClose 0.8s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+/* Scales down inner content elements smoothly as portal squashes */
+.preloader-overlay.fade-out-complete .preloader-wrapper {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform: scale(0.7);
+    opacity: 0;
+}
+
+/* ================= PORTAL REVEAL KEYFRAMES ================= */
+@keyframes portalScreenClose {
+    0% {
+        transform: scaleY(1) scaleX(1);
+        background-color: #05070c;
+        box-shadow: inset 0 0 0px rgba(0, 255, 255, 0);
+    }
+    40% {
+        /* Squash the overlay flat into a thin horizontal beam */
+        transform: scaleY(0.005) scaleX(1.05);
+        background-color: #00ffff; /* Flashes bright neon cyan */
+        box-shadow: 0 0 30px #00ffff, 0 0 60px #00ffff;
+        opacity: 1;
+    }
+    85% {
+        /* Snap the horizontal beam clean inward to center zero point */
+        transform: scaleY(0.005) scaleX(0);
+        background-color: #00ffff;
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+        visibility: hidden; /* FIXED: Safely hides it from the layout ONLY when the animation finishes */
+    }
+}
+
+
+
+
+
+/* ================= NAV CONTENT ================= */
+
+
+
+/* ================= HEADER ================= */
+.header{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:50;
+
+    background:#0a0a0a;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+
+    padding:18px 6%;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+
+/* ================= LOGO IMAGE ================= */
+.logo {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    
+    /* Clean up default browser button styling */
+    background: none;
+    border: none;
+    padding: 0;
+    outline: none;
+}
+
+.logo img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    transition: 0.3s ease;
+
+    filter:
+        brightness(10)
+        contrast(1.3)
+        saturate(10)
+        hue-rotate(10deg);
+}
+
+/* Optional glow hover */
+.logo img:hover {
+    transform: scale(1.20);
+    filter: 
+        drop-shadow(0 0 20px #0099ff)
+        brightness(10)
+        contrast(1.3)
+        saturate(10)
+        hue-rotate(10deg);
+}
+
+
+/* ================= NAV LINKS ================= */
+.nav-links{
+    display:flex;
+    gap:40px;
+
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+
+    color:#8a8a8a;
+
+    font-size:0.95rem;
+    font-weight:500;
+
+    letter-spacing:3px;
+    text-transform:uppercase;
+
+    position:relative;
+    transition:0.3s ease;
+}
+
+/* Hover Effect */
+.nav-links a:hover{
+    color:#00ffff;
+}
+
+/* Underline Animation */
+.nav-links a::after{
+    content:"";
+    position:absolute;
+
+    left:0;
+    bottom:-6px;
+
+    width:0%;
+    height:1px;
+
+    background:#00ffff;
+
+    transition:0.3s ease;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.nav-links a.active {
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+}
+
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* ================= CTA BUTTON ================= */
+.cta-btn{
+    text-decoration:none;
+
+    padding:12px 22px;
+
+    border:1px solid #00ffff;
+    background:transparent;
+
+    color:#00ffff;
+
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-weight:600;
+
+    border-radius:0px;
+
+    transition:0.3s ease;
+}
+
+.cta-btn:hover{
+    background:#00ffff;
+    color:#000;
+
+    box-shadow:0 0 15px rgba(0,255,255,0.5);
+}
+
+/* Base styles for the trigger button */
+.trigger-btn {
+    padding: 12px 24px;
+    background: transparent;
+    border: 1px solid #00ffff;
+    color: #00ffff;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: 0.3s ease;
+}
+
+.trigger-btn:hover {
+    background: #00ffff;
+    color: #000;
+}
+
+/* ----------------------------------- */
+/* MODAL OVERLAY & BLUR                */
+/* ----------------------------------- */
+.modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 5, 0.7); /* Dark semi-transparent background */
+    backdrop-filter: blur(8px); /* Blurs everything behind the modal */
+    -webkit-backdrop-filter: blur(8px); /* Safari support */
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ----------------------------------- */
+/* MODAL PANEL                         */
+/* ----------------------------------- */
+.modal-panel {
+    background: #111;
+    border: 1px solid #00ffff;
+    width: 90%;
+    max-width: 600px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    
+    /* Default state before runtime state classes kick in */
+    transform: scale3d(0, 0, 1);
+    opacity: 0;
+}
+
+/* ----------------------------------- */
+/* RUNTIME ANIMATION STATES            */
+/* ----------------------------------- */
+.modal-panel.opening {
+    animation: portalOpen 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-panel.closing {
+    animation: portalClose 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-title {
+    color: #00ffff;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #ff0055;
+    font-size: 28px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: #fff;
+}
+
+/* ----------------------------------- */
+/* FORM INPUTS                         */
+/* ----------------------------------- */
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.recruit-form input, 
+.recruit-form select, 
+.recruit-form textarea {
+    width: 100%;
+    padding: 12px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #fff;
+    outline: none;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: border-color 0.3s;
+}
+
+.recruit-form input:focus, 
+.recruit-form select:focus, 
+.recruit-form textarea:focus {
+    border-color: #00ffff;
+}
+
+.recruit-form textarea {
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #00ffff;
+    color: #000;
+    border: none;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: #fff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+/* ----------------------------------- */
+/* PORTAL KEYFRAMES                    */
+/* ----------------------------------- */
+@keyframes portalOpen {
+    0% {
+        transform: scale3d(0, 0.02, 1);
+        opacity: 0;
+        box-shadow: 0 0 100px #00ffff, 0 0 200px #00ffff;
+    }
+    30% {
+        /* Expands into a bright horizontal slit */
+        transform: scale3d(1, 0.02, 1); 
+        opacity: 1;
+        box-shadow: 0 0 60px #00ffff;
+    }
+    100% {
+        /* Snaps open vertically */
+        transform: scale3d(1, 1, 1); 
+        opacity: 1;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+    }
+}
+
+@keyframes portalClose {
+    0% {
+        transform: scale3d(1, 1, 1);
+        opacity: 1;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+    }
+    40% {
+        /* Collapses vertically back into a thin horizontal line */
+        transform: scale3d(1, 0.02, 1);
+        opacity: 1;
+        box-shadow: 0 0 60px #00ffff;
+    }
+    100% {
+        /* Pinches down to a single center point and vanishes */
+        transform: scale3d(0, 0.02, 1);
+        opacity: 0;
+        box-shadow: 0 0 100px #00ffff;
+    }
+}
+
+
+
+
+/* ================= MODAL SUCCESS SCREEN OVERRIDE ================= */
+.modal-success-message {
+    text-align: center;
+    padding: 40px 20px;
+    animation: modalGlowFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-success-message h3 {
+    color: #00ffff;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+}
+
+.modal-success-message p {
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    margin: 5px 0;
+}
+
+.modal-success-message .sub-text {
+    color: #8a8a8a;
+    font-size: 0.85rem;
+    margin-top: 12px;
+}
+
+@keyframes modalGlowFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+
+
+/* ================= HERO CONTENT ================= */
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    padding:0px 8%;
+    gap:80px;
+    position:relative;
+    margin-top: 50px;
+    scroll-margin-top: 120px
+}
+
+/* LEFT */
+.hero-left{
+    display:flex;
+    justify-content:center;
+}
+
+.image-frame{
+    position:relative;
+    width:420px;
+    height:620px;
+    padding:2px;
+
+    background:linear-gradient(135deg,#00ffff,transparent,#ff0055);
+    border-radius:0px;
+}
+
+.image-inner{
+    width:100%;
+    height:100%;
+    border-radius:0px;
+    overflow:hidden;
+    position:relative;
+}
+
+.image-inner img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* overlay */
+.image-inner::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(rgba(0,255,255,0.1),rgba(255,0,85,0.1));
+}
+
+
+.green-dot{
+    color:#00ff88;
+}
+
+/* RIGHT */
+.hero-right{
+margin-right:140px;
+}
+
+.section-tag{
+    font-family:'Space Mono', monospace;
+    color:#00ffff;
+    margin-bottom:25px;
+}
+
+.hero-title .white{
+    display:block;
+    font-size:4rem;
+    color:white;
+}
+
+.hero-title .gradient{
+    display:block;
+    font-size:4rem;
+    background:linear-gradient(90deg,#00ffff,#8b5cf6,#ff0055);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.tech-tags{
+    color:#777;
+    font-family:'Space Mono', monospace;
+    margin:25px 0;
+}
+
+/* OBJECTIVE */
+.objective-box{
+    border-left:3px solid #00ffff;
+    padding-left:20px;
+    margin-bottom:40px;
+}
+
+.objective-title{
+    color:#00ffff;
+    font-family:'Space Mono', monospace;
+    margin-bottom:10px;
+}
+
+.objective-text{
+    color:#b5b5b5;
+    line-height:1.6;
+    font-family:sans-serif;
+}
+
+/* STATS */
+.stats-row{
+    display:flex;
+    gap:50px;
+}
+
+.stat-number{
+    color:#00ffff;
+    font-size:2rem;
+}
+
+.stat-label{
+    color:#777;
+    font-family:'Space Mono', monospace;
+}
+
+.active{
+    color:#00ffff;
+    font-size:1.5rem;
+    text-shadow:0 0 10px #00ffff;
+}
+
+
+
+
+
+
+/* ================= ARSENAL CONTENT ================= */
+
+/* SECTION */
+.skills-section{
+    padding:160px 8%;
+    scroll-margin-top: 120px
+}
+
+/* HEADER */
+.skills-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:50px;
+}
+
+.skills-header h1{
+    font-size:3rem;
+    letter-spacing:2px;
+}
+
+/* FILTERS */
+.filters{
+    display:flex;
+    gap:15px;
+}
+
+.filter{
+    background:transparent;
+    border:1px solid #444;
+    color:#888;
+
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+
+    padding:8px 14px;
+    cursor:pointer;
+
+    transition:0.3s ease;
+}
+
+.filter.active{
+    border-color:#00ffff;
+    color:#00ffff;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+/* CARD */
+.card{
+    background:#111;
+    padding:25px;
+    border-radius:0px;
+
+    position:relative;
+
+    transition:0.3s ease;
+
+    overflow:hidden;
+    border:1px solid transparent;
+}
+
+/* corner mark */
+.corner{
+    position:absolute;
+    top:12px;
+    left:12px;
+
+    width:18px;
+    height:18px;
+
+    border-left:2px solid #00ffff;
+    border-top:2px solid #00ffff;
+}
+
+
+
+/* title */
+.card h2{
+    font-size:1.6rem;
+    margin-bottom:15px;
+}
+
+/* SUBSTATS */
+.substats{
+    max-height:0;
+    opacity:0;
+    transform:translateY(10px);
+
+    transition:0.4s ease;
+}
+
+
+/* pills */
+.pills{
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;   /* 👈 prevents stacking */
+    gap:8px;
+
+    margin-top:10px;
+
+}
+
+.pill{
+    border:1px solid #00ffff;
+    color:#00ffff;
+
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+
+    padding:5px 10px;
+    border-radius:0px;
+}
+
+/* HOVER EFFECT */
+.card:hover{
+    transform:scale(1.02);
+    border:1px solid #00ffff;
+    box-shadow:0 0 20px rgba(0,255,255,0.15);
+}
+
+/* reveal */
+.card:hover .substats{
+    max-height:200px;
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+
+
+
+
+/* ================= CAMPAIGN LOG ================= */
+
+.campaign-section{
+    padding:160px 8%;
+    background:#050505;
+    position:relative;
+    scroll-margin-top: 120px
+}
+
+/* HEADER */
+.campaign-header{
+    margin-bottom:80px;
+}
+
+.campaign-header h1{
+    font-size:4rem;
+    color:#fff;
+    letter-spacing:3px;
+}
+
+/* TIMELINE WRAPPER */
+.timeline{
+    position:relative;
+    padding-left:40px;
+}
+
+/* VERTICAL LINE */
+.timeline::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:12px;
+
+    width:1px;
+    height:100%;
+
+    background:#222;
+}
+
+/* ITEM */
+.timeline-item{
+    display:grid;
+    grid-template-columns:220px 1fr 280px;
+    gap:50px;
+
+    position:relative;
+
+    padding:40px 0;
+
+    border-bottom:1px solid rgba(255,255,255,0.05);
+
+    transition:0.4s ease;
+}
+
+/* LEFT */
+.timeline-left{
+    position:relative;
+    padding-left:40px;
+}
+
+/* NODE */
+.timeline-node{
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+    background:#333;
+
+    position:absolute;
+    left:-34px;
+    top:6px;
+
+    transition:0.4s ease;
+}
+
+/* DATE */
+.timeline-date{
+    font-family:'Space Mono', monospace;
+    color:#666;
+    font-size:0.9rem;
+
+    margin-bottom:15px;
+
+    transition:0.4s ease;
+}
+
+/* STATUS */
+.timeline-status{
+    display:inline-block;
+
+    padding:7px 12px;
+
+    border:1px solid #333;
+
+    color:#666;
+
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:1px;
+
+    transition:0.4s ease;
+}
+
+/* MIDDLE */
+.timeline-middle h2{
+    font-size:2rem;
+    color:#fff;
+
+    margin-bottom:12px;
+
+    transition:0.4s ease;
+}
+
+.timeline-role{
+    color:#00ffff;
+    font-family:'Space Mono', monospace;
+
+    margin-bottom:20px;
+}
+
+.timeline-middle p{
+    color:#888;
+    line-height:1.8;
+    max-width:700px;
+}
+
+/* RIGHT */
+.metric-title{
+    color:#000000;
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+
+    margin-bottom:35px;
+}
+
+.timeline-right ul{
+    list-style:none;
+}
+
+.timeline-right li{
+    color:#fff;
+    font-family:'Space Mono', monospace;
+
+    margin-bottom:12px;
+
+    position:relative;
+    padding-left:18px;
+}
+
+/* RED SQUARE BULLETS */
+.timeline-right li::before{
+    content:"";
+    position:absolute;
+
+    left:0;
+    top:7px;
+
+    width:7px;
+    height:7px;
+
+    background:#ff0033;
+}
+
+/* ================= HOVER EFFECTS ================= */
+
+.timeline-item:hover .timeline-middle h2{
+    color:#00ffff;
+}
+
+.timeline-item:hover .timeline-date{
+    color:#00ffff;
+}
+
+.timeline-item:hover .timeline-status{
+    border-color:#00ffff;
+    color:#00ffff;
+}
+
+.timeline-item:hover .timeline-node{
+    background:#00ffff;
+    box-shadow:0 0 12px #00ffff;
+}
+
+
+
+
+
+/* ================= DATA STREAM ACCORDION ================= */
+
+/* Hide the button by default with a smooth downward slide */
+.expand-btn {
+    background: transparent;
+    border: none;
+    color: #00ffff;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    letter-spacing: 1px;
+    padding: 0;
+
+    /* Hidden state */
+    opacity: 100;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.4s ease;
+}
+
+/* Hover effects for the button itself */
+.expand-btn:hover {
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+    color: #fff !important; /* Force white on hover even if pink */
+}
+
+/* Reveal the button when the timeline row is hovered OR when the panel is open */
+.timeline-item:hover .expand-btn,
+.timeline-item.panel-open .expand-btn {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* The hidden wrapper - stretches across all 3 grid columns */
+.data-stream-panel {
+    grid-column: 1 / -1; 
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.5s ease-in-out;
+    margin-top: 0;
+}
+
+/* When the panel is toggled open via JS */
+.data-stream-panel.active {
+    max-height: 10000px; /* Safe upper limit for expansion */
+    opacity: 1;
+    margin-top: 20px;
+    padding-top: 35px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+/* Internal layout of the expanded panel */
+.data-stream-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding-left: 40px; /* Aligns with your timeline line */
+}
+
+/* Neon border for your GIF/Image */
+.data-stream-media {
+    position: relative;
+    padding: 2px;
+    background: linear-gradient(135deg, #00ffff, transparent, #ff0055);
+    height: 350px;
+}
+
+.data-stream-media .image-inner {
+    width: 100%;
+    height: 100%;
+    background: #0a0a0a;
+}
+
+.data-stream-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Keeps the whole image visible, no cropping */
+    background-color: #0a0a0a; /* Matches your panel background */
+}
+
+/* Terminal text styling */
+.data-stream-info {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+}
+
+.terminal-log {
+    color: #00ff88;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+
+
+
+
+
+
+/* ================= CAROUSEL SYSTEM ================= */
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0a0a0a;
+}
+
+.carousel-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* Snappy, tactical slide */
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+}
+
+/* Tactical Navigation Buttons */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    
+    background: rgba(10, 10, 10, 0.7);
+    color: #00ffff;
+    border: 1px solid #00ffff;
+    
+    font-family: 'Space Mono', monospace;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    
+    padding: 8px 14px;
+    z-index: 10;
+    transition: 0.3s ease;
+}
+
+.carousel-btn:hover {
+    background: #00ffff;
+    color: #000;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.prev-btn { left: 10px; }
+.next-btn { right: 10px; }
+
+
+
+
+
+
+
+
+/* ================= TACTICAL BRIEFING ================= */
+
+.contact-section{
+    padding:160px 8% 60px;
+    background:#050505;
+    scroll-margin-top: 120px
+}
+
+/* HEADER */
+.contact-header{
+    margin-bottom:80px;
+}
+
+.contact-header h1{
+    font-size:4rem;
+    color:#fff;
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+/* GRID */
+.contact-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+/* CARD */
+.contact-card{
+    background:rgba(15,15,15,0.95);
+    border:1px solid rgba(255,255,255,0.08);
+
+    padding:35px;
+
+    transition:0.35s ease;
+
+    position:relative;
+    overflow:hidden;
+}
+
+
+/* ICON */
+.contact-icon{
+    font-size:2rem;
+    color:#00ffff;
+    margin-bottom:25px;
+}
+
+/* LABEL */
+.contact-label{
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+    letter-spacing:2px;
+
+    color:#6b6b6b;
+
+    margin-bottom:14px;
+}
+
+/* VALUE */
+.contact-value{
+    color:#fff;
+    font-size:1.05rem;
+    line-height:1.8;
+    font-weight:500;
+}
+
+/* FOOTER LINE */
+.footer-line{
+    width:100%;
+    height:1px;
+
+    background:rgba(255,255,255,0.08);
+
+    margin:70px 0 35px;
+}
+
+/* FOOTER BAR */
+.footer-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+
+    flex-wrap:wrap;
+}
+
+/* LEFT */
+.footer-left{
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:1px;
+
+    color:#666;
+}
+
+
+
+.system-label{
+    color:#00b7b7;
+}
+
+.system-online{
+    color:#00ff00;
+    margin-left:6px;
+}
+
+
+
+
+
+
+/* ==========================================================================
+   TACTICAL RESPONSIVE MATRIX: MOBILE VIEW (MAX-WIDTH: 768px)
+   ========================================================================== */
+@media (max-width: 1000px) {
+
+    /* --- 1. GLOBAL LAYOUT SCALE DOWNS --- */
+    body {
+        min-height: 100vh; /* Prevents artificial body over-stretching */
+    }
+
+    /* --- 2. HEADER & NAVIGATION MATRIX --- */
+    .header {
+        padding: 12px 4%; /* Condense header padding to maximize visual screen estate */
+    }
+
+    .logo img {
+        height: 45px; /* Scale down your logo file slightly to preserve horizontal space */
+    }
+
+    .navbar {
+        flex-direction: column; /* Stack navbar elements vertically if they overcrowd */
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 20px; /* Reduce link spacing so they fit on a single horizontal row */
+        flex-wrap: wrap; /* Allows text items to wrap safely on tiny screens */
+        justify-content: center;
+        width: 100%;
+    }
+
+    .nav-links a {
+        font-size: 0.8rem; /* Shrink letter metrics for mobile viewports */
+        letter-spacing: 1.5px;
+    }
+
+    .cta-btn {
+        display: none; /* OPTIONAL: Hides duplicate primary CTA in navigation header if space runs thin */
+    }
+
+
+    /* --- 3. RECRUITMENT MODAL OPTIMIZATIONS --- */
+    .modal-panel {
+        width: 95%; /* Drop form constraints to expand nearly flush against screen boundaries */
+        padding: 20px 15px; /* Optimize internal margins */
+        margin: 0 auto;
+    }
+
+    .modal-title {
+        font-size: 1.25rem; /* Downscale uppercase text header sizes */
+        margin-bottom: 15px;
+    }
+
+    .form-row {
+        flex-direction: column; /* FORCE multi-input horizontal lines into standard stacked inputs */
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .close-btn {
+        top: 10px;
+        right: 15px;
+        font-size: 24px;
+    }
+
+    /* Prevent mobile keyboard zooming bugs from breaking the styling */
+    .recruit-form input, 
+    .recruit-form select, 
+    .recruit-form textarea {
+        font-size: 16px; /* 16px base font size prevents iOS Safari from auto-zooming fields on focus */
+        padding: 10px;
+    }
+
+
+    /* --- 4. HERO SECTION DEPLOYMENT --- */
+    .hero {
+        grid-template-columns: 1fr; /* Convert desktop 2-column split into a clean single-column stack */
+        gap: 40px;
+        padding: 120px 6% 40px; /* Account for the fixed navbar height floating above */
+        margin-top: 0;
+        text-align: center;
+    }
+
+    /* Reorder visuals: Display title information first, then display image frame container underneath */
+    .hero-left {
+        order: 2; /* Push profile block below typography summary */
+    }
+
+    .hero-right {
+        order: 1;
+        margin-right: 0; /* Clear out extreme 140px desktop side margins */
+    }
+
+    .image-frame {
+        width: 100%; /* Force framing component to adapt directly to mobile screen size limits */
+        max-width: 320px; /* Cap layout footprint scaling limits */
+        height: 450px; /* Shorten viewport heights for comfortable vertical reading flows */
+    }
+
+    .hero-title .white,
+    .hero-title .gradient {
+        font-size: 2.3rem !important; /* Drastically reduce hero typography scale so titles don't wrap ugly */
+        line-height: 1.2;
+    }
+
+    .objective-box {
+        border-left: none;
+        border-top: 2px solid #00ffff; /* Switch structural emphasis mark from left side to top layout */
+        padding-left: 0;
+        padding-top: 15px;
+        margin: 25px auto;
+        max-width: 450px;
+    }
+
+    .stats-row {
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .stat-number {
+        font-size: 1.6rem;
+    }
+
+
+    /* --- 5. ARSENAL (SKILLS MATRIX) --- */
+    .skills-section {
+        padding: 80px 6%; /* Lower vertical grid padding zones */
+    }
+
+    .skills-header {
+        flex-direction: column; /* Force filter button arrays directly below section titles */
+        gap: 20px;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .skills-header h1 {
+        font-size: 2rem;
+    }
+
+    .filters {
+        width: 100%;
+        overflow-x: auto; /* Enable native horizontal swipe scrolling if buttons exceed screen width */
+        padding-bottom: 8px;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch; /* Ensures ultra-smooth finger panning on iOS interfaces */
+    }
+
+    .filter {
+        white-space: nowrap; /* Prevent individual category text options from wrapping weirdly */
+        font-size: 0.75rem;
+        padding: 6px 12px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr; /* Flatten 3-column layouts into a single stack of project cards */
+        gap: 20px;
+    }
+
+    /* Force mobile horizontal scroll track for card tags instead of forcing them out of container boundaries */
+    .pills {
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+    }
+
+
+    /* --- 6. CAMPAIGN LOG (TIMELINE MATRIX) --- */
+    .campaign-section {
+        padding: 80px 6%;
+    }
+
+    .campaign-header h1 {
+        font-size: 2.2rem;
+        text-align: center;
+    }
+
+    .timeline {
+        padding-left: 20px; /* Shift primary terminal tracker rod line flush to the left boundary */
+    }
+
+    .timeline::before {
+        left: 0; /* Align anchor point */
+    }
+
+    .timeline-node {
+        left: -26px; /* Correct absolute nodal target coordinates */
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr; /* Strip down wide 3-column split timelines to 1 vertical stack */
+        gap: 15px;
+        padding: 30px 0;
+    }
+
+    .timeline-left {
+        padding-left: 0;
+    }
+
+    .timeline-status {
+        margin-top: 5px;
+    }
+
+    .timeline-middle h2 {
+        font-size: 1.5rem;
+    }
+
+    /* --- DATA STREAM ACCORDION (PANEL OVERRIDE) --- */
+    .expand-btn {
+        opacity: 1 !important; /* Force touch visibility active without waiting for hover flags */
+        transform: translateY(0) !important;
+        pointer-events: auto !important;
+    }
+
+    .data-stream-grid {
+        grid-template-columns: 1fr; /* Collapse dual media layouts into a unified column stack */
+        gap: 20px;
+        padding-left: 0;
+    }
+
+    .data-stream-media {
+        height: 220px; /* Minimize resource viewer footprints */
+    }
+
+
+    /* --- 7. TACTICAL BRIEFING (CONTACTS & FOOTER) --- */
+    .contact-section {
+        padding: 80px 6% 30px;
+    }
+
+    .contact-header h1 {
+        font-size: 2.2rem;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr; /* Unfold contacts layer from 3 across to 1 per row stacked */
+        gap: 20px;
+    }
+
+    .contact-card {
+        padding: 25px;
+    }
+
+    .footer-line {
+        margin: 40px 0 20px;
+    }
+
+    .footer-bar {
+        flex-direction: column; /* Center baseline system metrics logs symmetrically */
+        text-align: center;
+        gap: 10px;
+    }
+}
